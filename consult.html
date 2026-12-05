@@ -177,7 +177,8 @@ body { font-family: 'Noto Sans KR', sans-serif; color: #1a1a1a; background: #fff
         <option>전남광주 해남군</option>
         <option>전남광주 화순군</option>
       </select>
-      <input type="text" name="상세지역" placeholder="읍/면/동 등 상세 주소 입력" required />
+      <input type="text" name="상세지역" placeholder="예: 시청로 221, 당산로 50길 26" required />
+      <p style="font-size:12px;color:#D23C3C;margin:0;">⚠ 정확한 주소를 입력바랍니다.</p>
       <button type="submit" class="consult-submit">📞 상담 신청하기</button>
     </form>
     <div id="consultResult" style="display:none;"></div>
@@ -211,6 +212,11 @@ body { font-family: 'Noto Sans KR', sans-serif; color: #1a1a1a; background: #fff
   document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('consultForm').addEventListener('submit', function(e) {
       e.preventDefault();
+      var addrVal = this.querySelector('[name="상세지역"]').value;
+      if (!/[로길동리]/.test(addrVal)) {
+        alert('정확한 주소를 입력바랍니다.');
+        return;
+      }
       var btn = this.querySelector('button[type="submit"]');
       var orig = btn.innerHTML;
       btn.innerHTML = '전송 중...';
