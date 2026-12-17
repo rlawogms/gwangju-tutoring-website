@@ -80,6 +80,16 @@ body { font-family: 'Noto Sans KR', sans-serif; color: #1a1a1a; background: #fff
 }
 .top-btn.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
 
+.floating-btn {
+  position: fixed; bottom: 28px; right: 24px;
+  background: #FFB400; color: #0D2B6B; font-weight: 700; font-size: 14px;
+  padding: 14px 22px; border-radius: 30px; border: none; cursor: pointer;
+  font-family: 'Noto Sans KR', sans-serif; box-shadow: 0 4px 16px rgba(255,180,0,0.4);
+  display: flex; align-items: center; gap: 8px; z-index: 999;
+  text-decoration: none; transition: transform 0.2s;
+}
+.floating-btn:hover { transform: translateY(-2px); }
+
 @media (max-width: 600px) {
   .breadcrumb { padding: 14px 20px 0; }
   .consult-section { padding: 32px 20px 40px; }
@@ -196,6 +206,10 @@ body { font-family: 'Noto Sans KR', sans-serif; color: #1a1a1a; background: #fff
   <br>
   관련 사이트 : <a href="https://academy-website.co.kr/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">소수정예 학원 전문 사이트</a>
 </footer>
+
+<a href="https://open.kakao.com/o/sJ7JrYwi" target="_blank" rel="noopener" class="floating-btn">
+  <i class="ti ti-message-circle"></i> 카카오톡 상담
+</a>
 
 <button class="top-btn" id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="맨 위로">
   <i class="ti ti-arrow-up"></i>
